@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+
+# PlatformIO / Firmware
+firmware/.pio/
+
+# Local SQLite DB & Env
+database/*.db
+.env
+*.bak
