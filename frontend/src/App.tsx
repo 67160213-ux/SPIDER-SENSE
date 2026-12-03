@@ -354,14 +354,11 @@ export default function App() {
           </div>
 
           <form onSubmit={handleLogin}>
-            <div className="mb-6 flex items-center gap-3.5">
-              <SpiderSenseLogo size={52} />
-              <div>
-                <h1 className={`text-xl font-extrabold tracking-wide ${headingText}`}>SPIDER SENSE</h1>
-                <p className="text-xs font-medium text-sky-600">
+            <div className="mb-6">
+              <SpiderSenseLogo wordmark className="mx-auto max-w-[280px]" />
+              <p className="mt-2 text-center text-xs font-medium text-sky-600">
                   {lang === "th" ? "ระบบเฝ้าระวังความร้อนและชีพจร" : "Heat-Stress & Heart Rate Monitor"}
-                </p>
-              </div>
+              </p>
             </div>
 
             {authError && <div className="mb-4 rounded-xl bg-red-500/15 p-3 text-xs font-medium text-red-600">{authError}</div>}
@@ -468,12 +465,9 @@ export default function App() {
       {/* Desktop Sticky Locked Sidebar (>= 1024px) */}
       <aside className={`hidden lg:flex w-64 shrink-0 h-screen sticky top-0 p-4 flex-col justify-between overflow-y-auto ${sidebarBg}`}>
         <div>
-          <div className="mb-6 flex items-center gap-2.5 px-2">
-            <SpiderSenseLogo size={38} />
-            <div>
-              <div className={`text-sm font-bold tracking-wider ${headingText}`}>SPIDER SENSE</div>
-              <div className="text-[11px] font-medium text-sky-600">Heat & Pulse Monitor</div>
-            </div>
+          <div className="mb-6 px-2">
+            <SpiderSenseLogo wordmark className="max-w-[190px]" />
+            <div className="mt-1 text-[11px] font-medium text-sky-600">Heat & Pulse Monitor</div>
           </div>
 
           <nav className="space-y-1">
