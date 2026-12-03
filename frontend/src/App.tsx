@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Activity,
   AlertTriangle,
@@ -97,6 +97,7 @@ function riskMeta(level: string, lang: "th" | "en", isLight: boolean) {
 }
 
 export default function App() {
+  const mainRef = useRef<HTMLElement | null>(null);
   const [token, setToken] = useState<string | null>(() => localStorage.getItem("ass_token"));
   const [username, setUsername] = useState("admin");
   const [password, setPassword] = useState("admin1234");
@@ -112,6 +113,7 @@ export default function App() {
   const [wsConnected, setWsConnected] = useState(false);
 
   const isLight = theme === "light";
+  const scrollToTop = () => mainRef.current?.scrollTo({ top: 0, behavior: "smooth" });
 
   const playAlarmTone = () => {
     if (!soundEnabled) return;
@@ -395,10 +397,10 @@ export default function App() {
     <div className={`flex flex-col lg:flex-row h-screen overflow-hidden ${pageBg}`}>
       {/* Mobile & iPad Mini (<= 1023px) Top Bar */}
       <div className={`lg:hidden relative z-50 flex items-center justify-between px-4 py-3 border-b ${isLight ? "bg-white border-slate-200" : "bg-navy-900 border-slate-800"}`}>
-        <div className="flex items-center gap-2">
+        <button type="button" onClick={scrollToTop} className="flex items-center gap-2" aria-label="กลับไปด้านบนสุด">
           <SpiderSenseLogo size={32} />
           <span className={`text-sm font-bold ${headingText}`}>SPIDER SENSE</span>
-        </div>
+        </button>
         <div className="flex items-center gap-2">
           <span className={`text-[11px] font-semibold ${wsConnected ? "text-emerald-600" : "text-amber-600"}`}>
             {wsConnected ? "● LIVE" : "○ SYNC"}
@@ -465,10 +467,10 @@ export default function App() {
       {/* Desktop Sticky Locked Sidebar (>= 1024px) */}
       <aside className={`hidden lg:flex w-64 shrink-0 h-screen sticky top-0 p-4 flex-col justify-between overflow-y-auto ${sidebarBg}`}>
         <div>
-          <div className="mb-6 px-2">
+          <button type="button" onClick={scrollToTop} className="mb-6 block px-2 text-left" aria-label="กลับไปด้านบนสุด">
             <SpiderSenseLogo wordmark className="max-w-[190px]" />
             <div className="mt-1 text-[11px] font-medium text-sky-600">Heat & Pulse Monitor</div>
-          </div>
+          </button>
 
           <nav className="space-y-1">
             {navItems.map((item) => (
@@ -515,7 +517,7 @@ export default function App() {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 h-full p-4 pb-24 lg:p-6 lg:pb-6 overflow-y-auto">
+      <main ref={mainRef} className="flex-1 h-full p-4 pb-24 lg:p-6 lg:pb-6 overflow-y-auto">
         <header className={`mb-6 flex flex-wrap items-center justify-between gap-4 border-b pb-4 ${isLight ? "border-slate-200" : "border-slate-800"}`}>
           <div className="flex flex-wrap items-center gap-3">
             <select value={selectedAthleteId} onChange={(e) => setSelectedAthleteId(e.target.value)} className={inputCls}>

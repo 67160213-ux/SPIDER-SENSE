@@ -14,7 +14,7 @@ export const SpiderSenseLogo: React.FC<SpiderSenseLogoProps> = ({ size = 44, wor
 
   return (
     <span
-      className={`relative block shrink-0 overflow-hidden rounded-xl bg-white ${className}`}
+      className={`relative block shrink-0 overflow-hidden rounded-xl bg-transparent ${className}`}
       style={{ width: size, height: size }}
       aria-label="Spider Sense"
       role="img"
